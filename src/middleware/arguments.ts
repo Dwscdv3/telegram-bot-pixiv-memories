@@ -1,6 +1,6 @@
 import { UserError } from './error-handler.js';
 import { format, Templates } from '../locale.js';
-import { MyContext, MyTextMessageContext } from '../types/context.js';
+import { MyContext } from 'src/types/context.js';
 
 export class CommandNotEnoughArgumentsError extends UserError {
     constructor(requireCount: number, providedCount: number) {
@@ -17,9 +17,10 @@ export class ArgumentInvalidError extends UserError {
 }
 
 export default async function ArgumentsMiddleware(
-    ctx: MyTextMessageContext,
+    ctx: MyContext,
     next: () => Promise<void>,
 ) {
+    if (!ctx.has('message:text')) return;
     ctx.arguments = parse(ctx.message?.text);
     ctx.assertArgumentsAtLeast = (count: number) => {
         if (ctx.arguments.length < count) {

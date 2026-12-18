@@ -1,6 +1,4 @@
-import { Context } from 'telegraf';
-import { NarrowedContext } from 'node_modules/telegraf/typings/context.js';
-import { Update, Message } from 'telegraf/types';
+import { Context } from 'grammy';
 import { Axios } from 'axios';
 import { PixivAPI } from '../pixiv-api.js';
 import { MySession } from './session.js';
@@ -13,8 +11,3 @@ export interface MyContext extends Context {
     castArgument: <T>(index: number, fn: (arg: string) => T) => T;
     pixiv: PixivAPI;
 }
-
-export type MyTextMessageContext = NarrowedContext<MyContext, {
-    message: Update.New & Update.NonChannel & Message.TextMessage;
-    update_id: number;
-}>;

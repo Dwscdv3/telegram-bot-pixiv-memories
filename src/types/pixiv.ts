@@ -6,7 +6,10 @@ export interface PixivTag {
 export interface PixivArtwork {
     id: string;
     pageCount: number;
+    illustType?: number;
+    xRestrict?: number;
     title: string;
+    description?: string;
     url?: string;
     urls?: {
         original: string;
@@ -17,4 +20,15 @@ export interface PixivArtwork {
     };
     userId: string;
     userName: string;
+}
+
+export interface PixivArtworkPage {
+    width: number;
+    height: number;
+    urls: {
+        original: string;
+        regular: string;
+        small: string;
+        thumb_mini: string;
+    };
 }
