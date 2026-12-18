@@ -61,7 +61,7 @@ export function parsePageSelection(rest: string): number[] {
             pages.add(Number(single[1]));
             continue;
         }
-        const range = /^(\d{1,4})-(\d{1,4})$/.exec(token);
+        const range = /^(\d{1,4})(?:-|~|\.\.)(\d{1,4})$/.exec(token);
         if (range) {
             const from = Number(range[1]);
             const to = Number(range[2]);
